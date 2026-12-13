@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-200725-C406-BorelAlgebraicIrrationalsAreAbsolutelyNormal",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "31d932e4b200e8a4846bafb756a46bbf923de8171d260319033ec63582333f24",
+      "source": {
+        "revision": "256d739fbc2b0169d1db46f0082ed74432e9160c",
+        "path": "README.md",
+        "sha256": "0eef266d133242dd82333fe30ad3463dccd666112576d1215bbee128479596ff",
+        "authors": [
+          "Émile Borel"
+        ],
+        "locator": "Kanado and Saito, arXiv version two, page 1, Section 1. Formal Conjectures, Algebraic Normality, declaration of absolute normality. Borel’s 1950 historical note appears on printed pages 591–593.",
+        "prior_credit": "The modern conjecture is attributed to Émile Borel. Borel’s note discusses decimal single-digit frequencies and questions their persistence in large bases. Adamczewski and Bugeaud give a block-complexity lower bound. Kanado and Saito give a zeta-function criterion equivalent to normality. The Formal Conjectures authors state the modern conjecture in Lean."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is every real algebraic irrational number $x$ absolutely normal? For every integer base $b\\ge 2$, every integer $k\\ge 1$ and every block of $k$ digits from $\\{0,\\ldots,b-1\\}$, the proportion of the first $N$ starting positions in the base-$b$ fractional expansion of $x$ at which the block occurs should tend to $b^{-k}$ as $N\\to\\infty$. Occurrences may overlap.",
+          "title": "Borel’s normality conjecture for algebraic irrational numbers",
+          "value": "The formal proposition specifies the expected frequency of every finite digit block in every integer base for each real algebraic irrational. One base and one block with a failing frequency would give a counterexample."
+        },
+        "zh": {
+          "statement": "每个实代数无理数 $x$ 都是绝对正规数吗？对任意整数底数 $b\\ge 2$、任意整数 $k\\ge 1$，以及用 $\\{0,\\ldots,b-1\\}$ 中的数字组成的任意长度为 $k$ 的数字串，在 $x$ 的 $b$ 进制小数展开的前 $N$ 个起始位置中，该数字串出现的位置所占比例是否在 $N\\to\\infty$ 时趋于 $b^{-k}$？出现位置可以重叠。",
+          "title": "Borel 代数无理数正规性猜想",
+          "value": "固定每个实代数无理数在每个整数底数下所有有限数字串的频率要求。找出一个底数及一个频率不满足要求的数字串，即可构成反例。"
+        }
+      }
+    }
+  }
 }
