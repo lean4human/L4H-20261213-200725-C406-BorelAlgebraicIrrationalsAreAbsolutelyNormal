@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "31d932e4b200e8a4846bafb756a46bbf923de8171d260319033ec63582333f24",
       "source": {
-        "revision": "256d739fbc2b0169d1db46f0082ed74432e9160c",
+        "revision": "1a072b00048d0a55ef5cc40170de15a23f6a68b9",
         "path": "README.md",
-        "sha256": "0eef266d133242dd82333fe30ad3463dccd666112576d1215bbee128479596ff",
+        "sha256": "1378c043fb0e35b98d90ed6304c200b7c24d9a48e2efe1c2923b4ee0d0f7cd45",
         "authors": [
           "Émile Borel"
         ],
