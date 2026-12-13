@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "31d932e4b200e8a4846bafb756a46bbf923de8171d260319033ec63582333f24",
-      "source": {
-        "revision": "1a072b00048d0a55ef5cc40170de15a23f6a68b9",
-        "path": "README.md",
-        "sha256": "1378c043fb0e35b98d90ed6304c200b7c24d9a48e2efe1c2923b4ee0d0f7cd45",
-        "authors": [
-          "Émile Borel"
-        ],
-        "locator": "Kanado and Saito, arXiv version two, page 1, Section 1. Formal Conjectures, Algebraic Normality, declaration of absolute normality. Borel’s 1950 historical note appears on printed pages 591–593.",
-        "prior_credit": "The modern conjecture is attributed to Émile Borel. Borel’s note discusses decimal single-digit frequencies and questions their persistence in large bases. Adamczewski and Bugeaud give a block-complexity lower bound. Kanado and Saito give a zeta-function criterion equivalent to normality. The Formal Conjectures authors state the modern conjecture in Lean."
-      },
       "reading": {
         "en": {
           "statement": "Is every real algebraic irrational number $x$ absolutely normal? For every integer base $b\\ge 2$, every integer $k\\ge 1$ and every block of $k$ digits from $\\{0,\\ldots,b-1\\}$, the proportion of the first $N$ starting positions in the base-$b$ fractional expansion of $x$ at which the block occurs should tend to $b^{-k}$ as $N\\to\\infty$. Occurrences may overlap.",
@@ -35,7 +23,43 @@
           "title": "Borel 代数无理数正规性猜想",
           "value": "固定每个实代数无理数在每个整数底数下所有有限数字串的频率要求。找出一个底数及一个频率不满足要求的数字串，即可构成反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "底数二和长度一均在量词内。长度零的唯一空串始终匹配。N 等于零时 Lean 的实数除法有定义，极限仅由最终的正 N 决定。匹配串可重叠，且最后一个候选起点可使用前 N 位之外的数位。无理数的小数部分没有终止展开或最终全为最大数字的双重写法。",
+        "correspondence": {
+          "conclusion": "对每个合格的数、底数及数字串，按前 N 个起始位置统计匹配数并除以 N。N 作为自然数趋于无穷时，这个实数比例趋于底数的串长次幂的倒数。",
+          "correspondence": "固定上游命题展开后逐项提供冻结目标所需的量词和极限。反向把两个数的假设合回合取，再按正长度与零长度分情况。正长度由冻结目标给出，零长度在每个位置都匹配，故正采样规模的比例恒为一，等于目标极限。",
+          "definitions": "固定的 NormalNumber.lean 第 60 至 61 行给出相同数位公式，第 78 至 84 行给出按起始位置计数的频率，第 94 至 95 行将绝对正规定义为每个至少为二的整数底数下正规。第 78 行还包含自动成立的空串条件。",
+          "hypotheses": "先给任意实数，分别假设它在有理数域上代数且无理。底数是至少为二的整数，串长是正整数，数字是从零到比底数少一的整数。所有这些约束都在闭合命题内部。",
+          "reviewer": "site-review-T9XsDYE9MA4aTWnlEYx4HlQvhIWrKi6vHxqb52rYnq4",
+          "scope": "两方向的蕴含分别给出两方向的否定传递，因而证明或否证冻结命题均回答同一个绝对正规性原问。经典逻辑下否证等价于存在合格的数、底数和正长度串，其比例未趋于指定值。上游第 63 至 74 行的某个底数正规是独立的较弱猜想，绝对正规性的证明可取底数二推出它。",
+          "source_statement": "上游固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 AlgebraicNormality.lean 第 53 至 61 行把原问写成对所有实代数无理数的绝对正规性猜想。原始登记也明确写每个整数底数。"
+        },
+        "dependencies": "题仓目标导入 Mathlib，使用实数、有理代数性、无理性、取小数部分与自然数取整、有限集合计数、实数邻域及滤子极限。上游定义用于对应证明。历史引文、复杂度下界和正规性等价判据提供数学背景。",
+        "domains": "数遍历全体实数并以代数性和无理性筛选，覆盖负数及任意代数次数。底数、串长、采样规模与数位索引由自然数表示。合法整数底数和长度与相应自然数一一对应。Fin k 枚举串内位置，数字值取非负且严格小于底数的整数。",
+        "evidence": {
+          "audit_sha256": "fb7734209c6bc011c6b7cf42545bf9440aab412eca78962b7312f98c6ad52f77",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d904214849bae873e5534cd0131073fbf49f9076a95f7b397ebfd4989750885d"
+        },
+        "nonvacuity": "二的正平方根是整数系数多项式平方减二的根。若它等于最简分数，分子平方等于分母平方的两倍，先得分子为偶数，再得分母也为偶数，矛盾。底数二和长度一的零串给出一项实际需要验证的极限。",
+        "preparer": "site-publication-1a072b00048d0a55ef5cc40170de15a23f6a68b9",
+        "reviewer": "site-review-T9XsDYE9MA4aTWnlEYx4HlQvhIWrKi6vHxqb52rYnq4",
+        "source_sha256": "1378c043fb0e35b98d90ed6304c200b7c24d9a48e2efe1c2923b4ee0d0f7cd45",
+        "target_digest": "31d932e4b200e8a4846bafb756a46bbf923de8171d260319033ec63582333f24"
+      },
+      "source": {
+        "authors": [
+          "Émile Borel"
+        ],
+        "locator": "Kanado and Saito, arXiv version two, page 1, Section 1. Formal Conjectures, Algebraic Normality, declaration of absolute normality. Borel’s 1950 historical note appears on printed pages 591–593.",
+        "path": "README.md",
+        "prior_credit": "The modern conjecture is attributed to Émile Borel. Borel’s note discusses decimal single-digit frequencies and questions their persistence in large bases. Adamczewski and Bugeaud give a block-complexity lower bound. Kanado and Saito give a zeta-function criterion equivalent to normality. The Formal Conjectures authors state the modern conjecture in Lean.",
+        "revision": "1a072b00048d0a55ef5cc40170de15a23f6a68b9",
+        "sha256": "1378c043fb0e35b98d90ed6304c200b7c24d9a48e2efe1c2923b4ee0d0f7cd45"
+      },
+      "state": "ready",
+      "target_digest": "31d932e4b200e8a4846bafb756a46bbf923de8171d260319033ec63582333f24"
     }
   }
 }
